@@ -1,0 +1,30 @@
+VIDEO EDITOR PRO - ARKADAS MODU LISANS METNI
+
+Son guncelleme: 23 Subat 2026
+
+Bu uygulamayi kurup "Kabul Ediyorum" dedigin anda asagidaki tatli kurallar
+devreye girer:
+
+1) Kullanim
+Bu program video duzenlemek icin yapildi. Excel acmayi denemeyin, kirilirsa gulmeyin.
+
+2) Performans
+Program elinden geleni yapar. Bazen yavaslarsa buyuk ihtimalle 4K dosya ve 14 efekt
+ust uste bindirmissindir.
+
+3) Veri Guvenligi
+Onemli dosyalarda yedek almak kullanicinin kutsal gorevidir.
+"Ben kaydetmistim sanirim" savunmasi teknik destekte gecmez.
+
+4) Sorumluluk
+Yazilim "oldugu gibi" sunulur. Beklenmedik bir durumda sorumluluk kahve ismarlamakla
+sinirli olabilir.
+
+5) Dagitim
+Bu surum arkadas ortaminda paylasim icindir. Kotu amacla kullanim yasaktir.
+
+6) Kapanis
+Uygulamayi begenirseniz gelistiriciye bir cay/kahve borclusunuz.
+
+7) Lisans Notu
+Altta acik kaynak bilesenler vardir. Temel proje lisansi: MIT.

@@ -1,0 +1,23 @@
+
+> video-edit@1.0.0 typecheck:node
+> tsc --p tsconfig.node.json --noEmit
+
+src/main/ffmpeg-utils.ts(4,1): error TS6133: 'path' is declared but its value is never read.
+src/main/ffmpeg-utils.ts(27,11): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '"progress"' is not assignable to parameter of type '"end"'.
+src/main/ffmpeg-utils.ts(45,11): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '"progress"' is not assignable to parameter of type '"end"'.
+src/main/ffmpeg-utils.ts(62,21): error TS2345: Argument of type '{ filter: string; options: { text: string; fontsize: number; fontcolor: string; x: string; y: string; box: number; boxcolor: string; boxborderw: number; }; }' is not assignable to parameter of type 'string | string[] | AudioVideoFilter[]'.
+  Types of property 'filter' are incompatible.
+    Type 'string' is not assignable to type '{ <S extends string>(predicate: (value: string, index: number, array: string[]) => value is S, thisArg?: any): S[]; (predicate: (value: string, index: number, array: string[]) => unknown, thisArg?: any): string[]; } | { ...; } | undefined'.
+src/main/ffmpeg-utils.ts(76,11): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '"progress"' is not assignable to parameter of type '"end"'.
+src/main/ffmpeg-utils.ts(95,11): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '"progress"' is not assignable to parameter of type '"end"'.
+src/main/ffmpeg-utils.ts(159,11): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type '"progress"' is not assignable to parameter of type '"end"'.

@@ -1,0 +1,42 @@
+{
+  "appId": "com.videoedit",
+  "productName": "Video Editor Pro",
+  "directories": {
+    "output": "dist",
+    "buildResources": "resources"
+  },
+  "files": [
+    "out/**/*",
+    "resources/**/*",
+    "package.json"
+  ],
+  "asarUnpack": [
+    "node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe",
+    "node_modules/@ffprobe-installer/win32-x64/ffprobe.exe"
+  ],
+  "win": {
+    "target": [
+      "nsis"
+    ],
+    "icon": "resources/icon.ico",
+    "signtoolOptions": {
+      "publisherName": "Ferhat Şengönül",
+      "signingHashAlgorithms": [
+        "sha256"
+      ]
+    },
+    "signAndEditExecutable": false
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "language": "1055",
+    "installerIcon": "resources/icon.ico",
+    "uninstallerIcon": "resources/icon.ico",
+    "installerSidebar": "resources/installerSidebar.bmp",
+    "uninstallerSidebar": "resources/installerSidebar.bmp",
+    "license": "resources/license_tr.txt",
+    "shortcutName": "Video Editor Pro",
+    "createDesktopShortcut": true
+  }
+}

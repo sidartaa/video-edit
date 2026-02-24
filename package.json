@@ -1,0 +1,100 @@
+{
+  "name": "video-edit",
+  "version": "1.0.0",
+  "description": "Video Editing Program for Windows",
+  "main": "out/main/index.js",
+  "author": "Ferhat Şengönül",
+  "license": "MIT",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint . --ext .js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
+    "start": "electron-vite preview",
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "sync:web-ffmpeg-core": "node scripts/sync-web-ffmpeg-core.mjs",
+    "sync:web-downloads": "node scripts/sync-web-downloads.mjs",
+    "build:web": "node scripts/generate-version.mjs && npm run sync:web-ffmpeg-core && npm run sync:web-downloads && vite build src/renderer --outDir ../../dist-web --emptyOutDir --base ./",
+    "postinstall": "electron-builder install-app-deps",
+    "build:unpack": "npm run build && electron-builder --dir",
+    "build:win": "npm run build && electron-builder --win",
+    "build:win:signed": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sign/build-signed-win.ps1",
+    "build:win:devsigned": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sign/build-signed-win.ps1 -PfxPath certs/video-edit-dev.pfx",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:linux": "npm run build && electron-builder --linux",
+    "cert:create": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sign/create-self-signed-cert.ps1",
+    "cert:trust": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/sign/install-trust-cert.ps1 -CerPath certs/video-edit-dev.cer"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.1",
+    "@electron-toolkit/utils": "^3.0.0",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "fluent-ffmpeg": "^2.1.3"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config-prettier": "^2.0.0",
+    "@electron-toolkit/eslint-config-ts": "^2.0.0",
+    "@electron-toolkit/tsconfig": "^1.0.1",
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "@types/fluent-ffmpeg": "^2.1.27",
+    "@types/node": "^20.14.8",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "electron": "^31.0.2",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.3",
+    "prettier": "^3.3.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.5.2",
+    "vite": "^5.3.1"
+  },
+  "build": {
+    "appId": "com.videoedit",
+    "productName": "Video Editor Pro",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "files": [
+      "out/**/*",
+      "!out/renderer/downloads/**/*",
+      "resources/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe",
+      "node_modules/@ffprobe-installer/win32-x64/ffprobe.exe"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "resources/icon.ico",
+      "signtoolOptions": {
+        "publisherName": "Ferhat Şengönül",
+        "signingHashAlgorithms": [
+          "sha256"
+        ]
+      },
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "language": "1055",
+      "installerIcon": "resources/icon.ico",
+      "uninstallerIcon": "resources/icon.ico",
+      "installerSidebar": "resources/installerSidebar.bmp",
+      "uninstallerSidebar": "resources/installerSidebar.bmp",
+      "license": "resources/license_tr.txt",
+      "shortcutName": "Video Editor Pro",
+      "createDesktopShortcut": true
+    }
+  }
+}

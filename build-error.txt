@@ -1,0 +1,39 @@
+
+> video-edit@1.0.0 build
+> npm run typecheck && electron-vite build
+
+
+> video-edit@1.0.0 typecheck
+> npm run typecheck:node && npm run typecheck:web
+
+
+> video-edit@1.0.0 typecheck:node
+> tsc --p tsconfig.node.json --noEmit
+
+
+> video-edit@1.0.0 typecheck:web
+> tsc --p tsconfig.web.json --noEmit
+
+[36mvite v5.4.21 [32mbuilding SSR bundle for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 50 modules transformed.
+rendering chunks...
+[2mout/main/[22m[36mindex.js  [39m[1m[2m122.19 kB[22m[1m[22m
+[32mÔ£ô built in 382ms[39m
+[36mvite v5.4.21 [32mbuilding SSR bundle for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 2 modules transformed.
+rendering chunks...
+[2mout/preload/[22m[36mindex.js  [39m[1m[2m3.11 kB[22m[1m[22m
+[32mÔ£ô built in 21ms[39m
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32mÔ£ô[39m 4 modules transformed.
+x Build failed in 34ms
+error during build:
+Could not resolve "./App.css" from "src/renderer/src/App.tsx"
+file: C:/Users/ferha/Documents/GitHub/video-edit/src/renderer/src/App.tsx
+    at getRollupError (file:///C:/Users/ferha/Documents/GitHub/video-edit/node_modules/rollup/dist/es/shared/parseAst.js:402:41)
+    at error (file:///C:/Users/ferha/Documents/GitHub/video-edit/node_modules/rollup/dist/es/shared/parseAst.js:398:42)
+    at ModuleLoader.handleInvalidResolvedId (file:///C:/Users/ferha/Documents/GitHub/video-edit/node_modules/rollup/dist/es/shared/node-entry.js:21710:24)
+    at file:///C:/Users/ferha/Documents/GitHub/video-edit/node_modules/rollup/dist/es/shared/node-entry.js:21670:26

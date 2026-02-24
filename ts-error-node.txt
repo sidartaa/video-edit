@@ -1,0 +1,4 @@
+
+> video-edit@1.0.0 typecheck:node
+> tsc --p tsconfig.node.json --noEmit
+

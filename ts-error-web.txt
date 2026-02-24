@@ -1,0 +1,4 @@
+
+> video-edit@1.0.0 typecheck:web
+> tsc --p tsconfig.web.json --noEmit
+
